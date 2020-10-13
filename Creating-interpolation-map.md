@@ -10,8 +10,8 @@ filename = 'shapes_2019_09_17_fid1.hdf'
 # Get histogram
 shapes = pd.read_hdf(filename)
 bs = BinnedStatistic(shapes, groupby=['ccd'])
-bins_u, bins_v, hist = bs.get_spatial_bs('T_data', statistic = 'median') # Histogram on the size
-# care of NaNs if there are some
+bins_u, bins_v, hist = bs.get_spatial_bs('T_data', statistic = 'median', nbins = 100) # Histogram on the sizes
+# care of NaNs, which are mainly located in-between quadrants
 hist[np.isnan((hist))] = 1
 
 # Do the interpolation
@@ -24,5 +24,11 @@ with open('interpolator.pkl', 'wb') as f:
     pickle.dump(interp, f)
 
 ```
+To plot the map:
+```python
+import matplotlib.pyplot as plt
 
+fig, ax = plt.subplots()
+ax.imshow(hist.T, origin = 'lower', extent = (bins_u[0], bins_u[-1], bins_v[0], bins_v[-1]))
+```
 
