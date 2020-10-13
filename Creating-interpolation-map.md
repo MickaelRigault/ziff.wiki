@@ -10,7 +10,7 @@ filename = 'shapes_2019_09_17_fid1.hdf'
 # Get histogram
 shapes = pd.read_hdf(filename)
 bs = BinnedStatistic(shapes, groupby=['ccd'])
-bins_u, bins_v, hist = bs.get_spatial_bs('T_data', statistic = 'median', nbins = 100) # Histogram on the sizes
+bins_u, bins_v, hist = bs.get_spatial_bs('T_data', norm_key = 'T_data', statistic = 'median', nbins = 100) # Histogram on the sizes
 # care of NaNs, which are mainly located in-between quadrants
 hist[np.isnan((hist))] = 1
 
